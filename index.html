@@ -11,10 +11,16 @@
       type="text/css"
     />
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- fonawesome CDN  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <!-- css link  -->
+     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
-      <nav class="w-11/12 mx-auto flex justify-between items-center my-5">
+      <nav
+        class="w-11/12 mx-auto flex flex-col md:flex-row gap-5 justify-between items-center my-5"
+      >
         <div class="flex gap-2 items-center">
           <img class="w-4 h-4" src="/images/logo.webp" alt="" />
           <h1
@@ -81,12 +87,10 @@
           </div>
         </div>
         <!-- category button part starts  -->
-        <div class="my-6 flex justify-between">
-          <button class="btn border-2 bg-transparent">category</button>
-          <button class="btn border-2 bg-transparent">category</button>
-          <button class="btn border-2 bg-transparent">category</button>
-          <button class="btn border-2 bg-transparent">category</button>
-        </div>
+        <div
+          id="categories"
+          class="my-6 flex justify-between flex-wrap gap-5"
+        ></div>
         <!-- sort part starts  -->
         <div class="flex justify-between items-center my-6">
           <h5 class="text-xl font-bold">Best Deal For you</h5>
@@ -94,66 +98,71 @@
             Sort by Price
           </button>
         </div>
-      </section>
-      <!-- best friend section ends -->
-      <!-- all section functionality part container starts  -->
-      <section class="grid grid-cols-4 mb-10 gap-5">
-        <!-- left side  -->
-        <div
-          class="col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border"
-        >
-          <div class="card card-compact">
-            <figure>
-              <img
-                src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-                alt="Shoes"
-              />
-            </figure>
-            <div class=""></div>
+          <!-- spinner add here  -->
+          <div id="spinner">
+            <div class="flex justify-center">
+              <span class="loading loading-bars loading-xs"></span>
+              <span class="loading loading-bars loading-sm"></span>
+              <span class="loading loading-bars loading-md"></span>
+              <span class="loading loading-bars loading-lg"></span>
+            </div>
+          </div>
+        <!-- allPets dynamic container -->
+        <div class="grid grid-cols-4 mb-10 gap-5">
+          <!-- left side  -->
+          <div
+            id="allPets" class="col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+
+          ></div>
+          <!-- right side  -->
+          <div class="col-span-1 grid grid-cols-1 lg:grid-cols-2 border">
+            one
           </div>
         </div>
-        <!-- right side  -->
-        <div class="col-span-1 grid grid-cols-1 lg:grid-cols-2 border">one</div>
       </section>
+      <!-- best friend section ends -->
     </main>
     <!-- footer section starts  -->
     <footer class="bg-[#131313] w-full">
-      <div class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 py-14">
+      <div
+        class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 py-14"
+      >
         <!-- left side  -->
         <div class="text-white">
-            <div class="flex gap-2 items-centermt mb-8">
-                <img class="w-4 h-4" src="/images/logo.webp" alt="" />
-                <h4
-                  class="text-xl md:text-2xl font-semibold md:font-bold text-white"
-                >
-                  Paddy
-                </h4>
-              </div>
-              <p>Location: av. Washington 165, NY CA</p>
-              <p>54003</p>
-              <p>Phone: +31 85 964 47 25</p>
-              <p>Email: info@yourdomain.com</p>
-              <p>Openings hours: 9.00 AM - 5.00 PM</p>
+          <div class="flex gap-2 items-centermt mb-8">
+            <img class="w-4 h-4" src="/images/logo.webp" alt="" />
+            <h4
+              class="text-xl md:text-2xl font-semibold md:font-bold text-white"
+            >
+              Paddy
+            </h4>
+          </div>
+          <p>Location: av. Washington 165, NY CA</p>
+          <p>54003</p>
+          <p>Phone: +31 85 964 47 25</p>
+          <p>Email: info@yourdomain.com</p>
+          <p>Openings hours: 9.00 AM - 5.00 PM</p>
         </div>
         <!-- middle side  -->
-         <div class="text-white flex flex-col">
-            <h4 class="mb-8">Useful Links</h4>
-            <a href="#">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Animals</a>
-            <a href="#">Foundation</a>
-            <a href="#">Contact</a>
-         </div>
-         <!-- right side  -->
-         <div class="text-white flex flex-col">
-            <h4 class="mb-8">Drop a message</h4>
-            <input type="email" placeholder="Enter Your Email">
-            <div>
-                <button>Subscribe</button>
-            </div>
-         </div>
+        <div class="text-white flex flex-col">
+          <h4 class="mb-8">Useful Links</h4>
+          <a href="#">Home</a>
+          <a href="#">About Us</a>
+          <a href="#">Animals</a>
+          <a href="#">Foundation</a>
+          <a href="#">Contact</a>
+        </div>
+        <!-- right side  -->
+        <div class="text-white flex flex-col">
+          <h4 class="mb-8">Drop a message</h4>
+          <input type="email" placeholder="Enter Your Email" />
+          <div>
+            <button>Subscribe</button>
+          </div>
+        </div>
       </div>
     </footer>
     <!-- footer section ends  -->
+    <script src="pets.js"></script>
   </body>
 </html>
