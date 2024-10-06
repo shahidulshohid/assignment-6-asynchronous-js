@@ -18,13 +18,17 @@ const loadAllPets = () => {
   }, 2000);
 };
 
+//load items according ot loadcategories button
+const loadCatagoriesItem = (category) => {
+    alert(category)
+}
+
 //display allVideos
 const displayAllPets = (pets) => {
     document.getElementById('spinner').style.display = 'none'
   const allPetsContainer = document.getElementById("allPets");
   pets.forEach((pet) => {
     const {image, pet_name, breed, date_of_birth, gender, price} = pet;
-    console.log(pet);
     const div = document.createElement("div");
     div.innerHTML = `
          <div class='border p-5 rounded-xl'>
@@ -34,23 +38,32 @@ const displayAllPets = (pets) => {
                 alt="Shoes"
               />
             </figure>
-            <div class="">
+            <div class="my-4">
             <h4 class='text-xl font-bold'>
             ${pet_name}
             </h4>
-            <div class='flex gap-2 text-lg text-gray-500'>
-            <img class='w-5 h-5' src='https://img.icons8.com/?size=160&id=PSz2ZrN9jeYy&format=png'/>
+             ${breed ? `<div class='flex gap-2 text-lg items-center text-gray-500 my-1'>
+            <i class="fa-solid fa-qrcode"></i>
             <p>Breed: ${breed}</p>
-            </div>
-            <div class='flex gap-2 text-lg text-gray-500'>
-            <img class='w-5 h-5' src='https://img.icons8.com/?size=160&id=PSz2ZrN9jeYy&format=png'/>
+            </div>` : `<p class='text-lg text-gray-500 my-1'>Breed: N/A</p>`}
+            ${date_of_birth ? `<div class='flex gap-2 text-lg items-center text-gray-500 mb-1'>
+            <i class="fa-regular fa-calendar"></i>
             <p>Birth: ${date_of_birth}</p>
-            </div>
-            <div class='flex gap-2 text-lg text-gray-500'>
+            </div>` : `<p class='text-lg text-gray-500 my-1'>Breed: N/A</p>`}
+            ${gender ? `<div class='flex items-center gap-2 text-lg text-gray-500 mb-1'>
             <i class="fa-solid fa-mercury"></i>
             <p>Gender: ${gender}</p>
+            </div>` : `Gender: N/A`}
+           ${price ? ` <div class='flex items-center gap-2 text-lg text-gray-500 mb-3'>
+            <i class="fa-solid fa-dollar-sign"></i>
+            <p>Price: ${price}</p>
+            </div>` : `Price: N/A`}
+            <hr/>
+            <div class='flex items-center justify-between mt-3'>
+            <button class='btn bg-transparent border-2 text-lg'><i class="fa-solid fa-thumbs-up text-gray-500"></i></button>
+            <button class='btn bg-transparent border-2 text-lg text-teal-900 font-bold'>Adopt</button>
+            <button class='btn bg-transparent border-2 text-lg text-teal-900 font-bold'>Details</button>
             </div>
-            <div></div>
             </div>
          </div>
         `;
@@ -62,12 +75,13 @@ const displayAllPets = (pets) => {
 const displayCategories = (categories) => {
   const categoryContainer = document.getElementById("categories");
   categories.forEach((item) => {
+    const {category_icon, category,} = item
     const button = document.createElement("button");
     button.classList = "btn border-2 bg-transparent hover:rounded-full";
     button.innerHTML = `
-        <div class='flex gap-2 items-center px-5'>
-        <img class='w-8 h-8' src =${item.category_icon}/>
-        <h4 class='text-xl'>${item.category}</h4>
+        <div onclick='loadCatagoriesItem(${category})' class='flex gap-2 items-center px-5'>
+        <img class='w-8 h-8' src =${category_icon}/>
+        <h4 class='text-xl'>${category}</h4>
         </div>
         `;
     categoryContainer.appendChild(button);
