@@ -1,43 +1,36 @@
+//handle scrollDownBtn
+const scrollToSectionBtn = () => {
+  const section = document.getElementById("targetPaseByScroll");
+  section.scrollIntoView({ behavior: "smooth" });
+};
+
 //add the small img at right site by like button
 const addImgByLikeBtn = (img) => {
-  const rightSiteImgContainer = document.getElementById('right-img-container')
-  const imgContainer = document.createElement('div')
+  const rightSiteImgContainer = document.getElementById("right-img-container");
+  const imgContainer = document.createElement("div");
   imgContainer.innerHTML = `
   <div class="border-2 p-2 rounded-xl">
   <img class="rounded-xl" src="${img}"/>
   </div>
   `;
-  rightSiteImgContainer.appendChild(imgContainer)
-}
+  rightSiteImgContainer.appendChild(imgContainer);
+};
 
 // add the countDown by adopt button
 const countDownHandle = () => {
-  document.getElementById('showCountDown').showModal()
-  
-  // Set the initial countdown value
-let countdownValue = 10;
+  document.getElementById("showCountDown").showModal();
 
-// Get the element to display the countdown
-const countdownElement = document.getElementById('countDown');
-
-// Update the countdown every 1 second
-const intervalId = setInterval(function() {
-    // Display the current countdown value
-    countdownElement.textContent = countdownValue;
-
-    // Decrease the countdown value by 1
-    countdownValue--;
-
-    // Check if the countdown has reached 0
-    if (countdownValue < 0) {
-        clearInterval(intervalId);  // Stop the countdown
-        countdownElement.textContent = "Time's up!";
-        console.log(countdownValue)
+  let num = 3;
+  const countDownContainer = document.getElementById("countDown");
+  const intervalId = setInterval(function () {
+    countDownContainer.innerText = num;
+    num--;
+    if (num < 1) {
+      clearInterval(intervalId); // Stop the countdown
+      document.getElementById("close").click();
     }
-}, 1000);  // Interval of 1 second (1000 milliseconds)
-}
-
-// show the countDown modal 
+  }, 1000);
+};
 
 //create loadCategories
 const loadCategories = () => {
@@ -66,25 +59,33 @@ function loadCatagoriesItem(category) {
 
   setTimeout(() => {
     fetch(`https://openapi.programming-hero.com/api/peddy/category/${category}`)
-    .then((res) => res.json())
-    .then((data) => displayAllPets(data.data))
-    .catch((error) => console.log(error));
-  }, 2000)
+      .then((res) => res.json())
+      .then((data) => displayAllPets(data.data))
+      .catch((error) => console.log(error));
+  }, 2000);
 }
 
-// load details by id 
-const loadDetailsByID = (detailsId) =>{
+// load details by id
+const loadDetailsByID = (detailsId) => {
   fetch(`https://openapi.programming-hero.com/api/peddy/pet/${detailsId}`)
-  .then(res => res.json())
-  .then(data => displayDetailsById(data.petData))
-  .catch(error => console.log(error))
-}
+    .then((res) => res.json())
+    .then((data) => displayDetailsById(data.petData))
+    .catch((error) => console.log(error));
+};
 
 //display details by id
 const displayDetailsById = (displayDetails) => {
-  const {image, pet_name,breed,date_of_birth,gender,price, vaccinated_status,pet_details
-  } = displayDetails
-  const detailsContainer = document.getElementById('modal-content')
+  const {
+    image,
+    pet_name,
+    breed,
+    date_of_birth,
+    gender,
+    price,
+    vaccinated_status,
+    pet_details,
+  } = displayDetails;
+  const detailsContainer = document.getElementById("modal-content");
   detailsContainer.innerHTML = `
   <img class='w-full' src="${image}"/>
   <div class="my-4">
@@ -126,16 +127,16 @@ const displayDetailsById = (displayDetails) => {
                 </div>`
             }
              ${
-              vaccinated_status
-                ? `<div class='flex items-center gap-2 text-lg text-gray-500 mb-1'>
+               vaccinated_status
+                 ? `<div class='flex items-center gap-2 text-lg text-gray-500 mb-1'>
             <i class="fa-solid fa-mercury"></i>
             <p>vaccinated status: ${vaccinated_status}</p>
             </div>`
-                : `<div class='flex items-center gap-2 text-lg text-gray-500 mb-1'>
+                 : `<div class='flex items-center gap-2 text-lg text-gray-500 mb-1'>
                 <i class="fa-solid fa-mercury"></i>
                 <p>vaccinated status: N/A</p>
                 </div>`
-            }
+             }
            ${
              price
                ? ` <div class='flex items-center gap-2 text-lg text-gray-500 mb-3'>
@@ -152,10 +153,28 @@ const displayDetailsById = (displayDetails) => {
             <h3 class='text-xl font-bold my-3'>Details Information</h3>
             <p class="text-gray-500 text-lg font-semibold">${pet_details}</P>
   `;
-  document.getElementById('customModal').showModal()
+  document.getElementById("customModal").showModal();
+};
+
+//sorted products by price of descending order
+const sortedProductsByPrice = () => {
+  document.getElementById("spinner").style.display = "block";
+  document.getElementById("allPets").innerHTML = "";
+  setTimeout(() => {
+    fetch(`https://openapi.programming-hero.com/api/peddy/pets`)
+  .then(res => res.json())
+  .then(data => displaySortedProducts(data.pets))
+  .catch(error => console.log(error))
+  }, 2000)
 }
 
- //display allVideos
+//display sorted products by price of descending order
+const displaySortedProducts = (sortedProducts) => {
+  const sortedDescending = sortedProducts.sort((a, b) => b.price - a.price);
+  displayAllPets(sortedDescending)
+}
+
+//display allVideos
 const displayAllPets = (pets) => {
   document.getElementById("spinner").style.display = "none";
   const allPetsContainer = document.getElementById("allPets");
@@ -176,7 +195,7 @@ const displayAllPets = (pets) => {
   }
 
   pets.forEach((pet) => {
-    const { image, pet_name, breed, date_of_birth, gender, price, petId} = pet;
+    const { image, pet_name, breed, date_of_birth, gender, price, petId } = pet;
     const div = document.createElement("div");
     div.innerHTML = `
          <div class='border p-5 rounded-xl'>
@@ -236,7 +255,7 @@ const displayAllPets = (pets) => {
            }
             <hr/>
             <div class='flex items-center justify-between mt-3'>
-            <button onclick="addImgByLikeBtn('${image}')" class='btn bg-transparent border-2 text-lg hover:bg-teal-800'><i class="fa-solid fa-thumbs-up text-gray-500 hover:text-white"></i></button>
+            <button onclick="addImgByLikeBtn('${image}')" class='btn bg-transparent border-2 text-lg hover:bg-teal-800'><i class="fa-solid fa-thumbs-up text-gray-500 hover:md:text-white"></i></button>
             <button onclick="countDownHandle()" class='btn bg-transparent border-2 text-lg text-teal-900 font-extrabold hover:bg-teal-800 hover:text-white'>Adopt</button>
             <button onclick="loadDetailsByID(${petId})" class='btn bg-transparent border-2 text-lg text-teal-900 font-extrabold hover:bg-teal-800 hover:text-white'>Details</button>
             </div>
