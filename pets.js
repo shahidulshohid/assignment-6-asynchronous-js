@@ -10,6 +10,34 @@ const addImgByLikeBtn = (img) => {
   rightSiteImgContainer.appendChild(imgContainer)
 }
 
+// add the countDown by adopt button
+const countDownHandle = () => {
+  document.getElementById('showCountDown').showModal()
+  
+  // Set the initial countdown value
+let countdownValue = 10;
+
+// Get the element to display the countdown
+const countdownElement = document.getElementById('countDown');
+
+// Update the countdown every 1 second
+const intervalId = setInterval(function() {
+    // Display the current countdown value
+    countdownElement.textContent = countdownValue;
+
+    // Decrease the countdown value by 1
+    countdownValue--;
+
+    // Check if the countdown has reached 0
+    if (countdownValue < 0) {
+        clearInterval(intervalId);  // Stop the countdown
+        countdownElement.textContent = "Time's up!";
+        console.log(countdownValue)
+    }
+}, 1000);  // Interval of 1 second (1000 milliseconds)
+}
+
+// show the countDown modal 
 
 //create loadCategories
 const loadCategories = () => {
@@ -54,7 +82,6 @@ const loadDetailsByID = (detailsId) =>{
 
 //display details by id
 const displayDetailsById = (displayDetails) => {
-  console.log(displayDetails)
   const {image, pet_name,breed,date_of_birth,gender,price, vaccinated_status,pet_details
   } = displayDetails
   const detailsContainer = document.getElementById('modal-content')
@@ -209,9 +236,9 @@ const displayAllPets = (pets) => {
            }
             <hr/>
             <div class='flex items-center justify-between mt-3'>
-            <button onclick="addImgByLikeBtn('${image}')" class='btn bg-transparent border-2 text-lg'><i class="fa-solid fa-thumbs-up text-gray-500"></i></button>
-            <button class='btn bg-transparent border-2 text-lg text-teal-900 font-bold'>Adopt</button>
-            <button onclick="loadDetailsByID(${petId})" class='btn bg-transparent border-2 text-lg text-teal-900 font-bold'>Details</button>
+            <button onclick="addImgByLikeBtn('${image}')" class='btn bg-transparent border-2 text-lg hover:bg-teal-800'><i class="fa-solid fa-thumbs-up text-gray-500 hover:text-white"></i></button>
+            <button onclick="countDownHandle()" class='btn bg-transparent border-2 text-lg text-teal-900 font-extrabold hover:bg-teal-800 hover:text-white'>Adopt</button>
+            <button onclick="loadDetailsByID(${petId})" class='btn bg-transparent border-2 text-lg text-teal-900 font-extrabold hover:bg-teal-800 hover:text-white'>Details</button>
             </div>
             </div>
          </div>

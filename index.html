@@ -128,25 +128,38 @@
       </section>
       <!-- best friend section ends -->
     </main>
-    <!-- footer section starts  -->
+    <h1 id="heading" class="bg-slate-600"></h1>
 
-    <!-- Open the modal using ID.showModal() method -->
-    <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+    <!-- this modal for adopt button -->
+    <dialog id="showCountDown" class="modal">
       <div class="modal-box">
-        <div id="modal-content">
-
+        <h3 class="text-lg font-bold">Hello!</h3>
+        <p id="countDown" class="py-4"></p>
+        <div class="modal-action">
+          <form method="dialog">
+            <!-- if there is a button in form, it will close the modal -->
+            <button class="btn">Close</button>
+          </form>
         </div>
-          <div class="btn flex justify-center items-center bg-teal-50">
-            <div class="modal-action m-0">
-              <form method="dialog">
-                <!-- if there is a button in form, it will close the modal -->
-                  <button class="text-xl text-teal-900 font-bold">Cancel</button>
-              </form>
-            </div>
-          </div>
       </div>
     </dialog>
 
+    <!-- this modal for details button-->
+    <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box">
+        <div id="modal-content"></div>
+        <div class="btn flex justify-center items-center bg-teal-50">
+          <div class="modal-action m-0">
+            <form method="dialog">
+              <!-- if there is a button in form, it will close the modal -->
+              <button class="text-xl text-teal-900 font-bold">Cancel</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    
+    <!-- footer section starts  -->
     <footer class="bg-[#131313] w-full">
       <div
         class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 py-14"
