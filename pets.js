@@ -1,3 +1,4 @@
+
 //handle scrollDownBtn
 const scrollToSectionBtn = () => {
   const section = document.getElementById("targetPaseByScroll");
@@ -272,7 +273,7 @@ const displayCategories = (categories) => {
   categories.forEach((item) => {
     const { category_icon, category } = item;
     const button = document.createElement("button");
-    button.classList = "btn border-2 bg-transparent";
+    button.classList = "btn border-2 hover:rounded-full bg-transparent";
     button.innerHTML = `
         <div onclick="loadCatagoriesItem('${category}')" class='flex gap-2 items-center px-5'>
         <img class='w-8 h-8' src =${category_icon}/>
