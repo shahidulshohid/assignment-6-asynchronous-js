@@ -26,7 +26,7 @@ const countDownHandle = () => {
   const intervalId = setInterval(function () {
     countDownContainer.innerText = num;
     num--;
-    if (num < 1) {
+    if (num < 0) {
       clearInterval(intervalId); // Stop the countdown
       document.getElementById("close").click();
     }
