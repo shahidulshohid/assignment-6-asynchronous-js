@@ -12,9 +12,12 @@
     />
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- fonawesome CDN  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
     <!-- css link  -->
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
@@ -98,31 +101,52 @@
             Sort by Price
           </button>
         </div>
-          <!-- spinner add here  -->
-          <div id="spinner">
-            <div class="flex justify-center">
-              <span class="loading loading-bars loading-xs"></span>
-              <span class="loading loading-bars loading-sm"></span>
-              <span class="loading loading-bars loading-md"></span>
-              <span class="loading loading-bars loading-lg"></span>
-            </div>
+        <!-- spinner add here  -->
+        <div id="spinner">
+          <div class="flex justify-center">
+            <span class="loading loading-bars loading-xs"></span>
+            <span class="loading loading-bars loading-sm"></span>
+            <span class="loading loading-bars loading-md"></span>
+            <span class="loading loading-bars loading-lg"></span>
           </div>
+        </div>
         <!-- allPets dynamic container -->
         <div class="grid grid-cols-4 mb-10 gap-5">
           <!-- left side  -->
           <div
-            id="allPets" class="col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-
+            id="allPets"
+            class="col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
           ></div>
           <!-- right side  -->
-          <div class="col-span-1 grid grid-cols-1 lg:grid-cols-2 border">
-            one
+          <div class="col-span-1 border rounded-s-2xl">
+            <div
+              id="right-img-container"
+              class="grid grid-cols-1 lg:grid-cols-2 gap-5 p-2"
+            ></div>
           </div>
         </div>
       </section>
       <!-- best friend section ends -->
     </main>
     <!-- footer section starts  -->
+
+    <!-- Open the modal using ID.showModal() method -->
+    <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box">
+        <div id="modal-content">
+
+        </div>
+          <div class="btn flex justify-center items-center">
+            <div class="modal-action">
+              <form method="dialog">
+                <!-- if there is a button in form, it will close the modal -->
+                  <button class="text-xl text-teal-500">Cancel</button>
+              </form>
+            </div>
+          </div>
+      </div>
+    </dialog>
+
     <footer class="bg-[#131313] w-full">
       <div
         class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 py-14"
