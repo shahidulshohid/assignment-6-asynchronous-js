@@ -20,9 +20,7 @@ I am ensuring the final project includes a `README.md` file here
 - Live link to the deployed project.
 https://jolly-twilight-61538b.netlify.app/
 
-## What to Submit
-
-- Your Private Github Repo Link
+- My Private Github Repo Link
 https://github.com/programming-hero-web-course2/b10a6-pet-adoption-shahidulshohid
 
 - Live Link: https://jolly-twilight-61538b.netlify.app/
