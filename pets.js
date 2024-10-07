@@ -21,12 +21,12 @@ const addImgByLikeBtn = (img) => {
 const countDownHandle = () => {
   document.getElementById("showCountDown").showModal();
 
-  let num = 3;
   const countDownContainer = document.getElementById("countDown");
+  let num = 3;
   const intervalId = setInterval(function () {
-    countDownContainer.innerText = num;
     num--;
-    if (num < 0) {
+    countDownContainer.innerText = num;
+    if (num === 0) {
       clearInterval(intervalId); // Stop the countdown
       document.getElementById("close").click();
     }
