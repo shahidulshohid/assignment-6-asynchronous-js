@@ -1,4 +1,14 @@
-
+// commonFunc for shared with some function
+const commonFeaturedAdd = () => {
+  document.getElementById('allPets').classList.add('border')
+  document.getElementById('rightSite').classList.add('border')
+  document.getElementById('right-img-container').classList.remove('hidden')
+}
+const commonFeaturedRemove = () => {
+  document.getElementById('allPets').classList.remove('border')
+  document.getElementById('rightSite').classList.remove('border')
+  document.getElementById('right-img-container').classList.add('hidden')
+}
 //handle scrollDownBtn
 const scrollToSectionBtn = () => {
   const section = document.getElementById("targetPaseByScroll");
@@ -19,6 +29,7 @@ const addImgByLikeBtn = (img) => {
 
 // add the countDown by adopt button
 const countDownHandle = () => {
+  document.getElementById("countDown").innerText = 3;
   document.getElementById("showCountDown").showModal();
 
   const countDownContainer = document.getElementById("countDown");
@@ -57,6 +68,8 @@ const loadAllPets = () => {
 function loadCatagoriesItem(category) {
   document.getElementById("allPets").innerHTML = "";
   document.getElementById("spinner").style.display = "block";
+  //added common function
+  commonFeaturedRemove()
 
   setTimeout(() => {
     fetch(`https://openapi.programming-hero.com/api/peddy/category/${category}`)
@@ -161,6 +174,8 @@ const displayDetailsById = (displayDetails) => {
 const sortedProductsByPrice = () => {
   document.getElementById("spinner").style.display = "block";
   document.getElementById("allPets").innerHTML = "";
+  // added common function 
+  commonFeaturedRemove() 
   setTimeout(() => {
     fetch(`https://openapi.programming-hero.com/api/peddy/pets`)
   .then(res => res.json())
@@ -180,6 +195,8 @@ const displayAllPets = (pets) => {
   document.getElementById("spinner").style.display = "none";
   const allPetsContainer = document.getElementById("allPets");
   document.getElementById("allPets").innerHTML = "";
+  // added common function 
+  commonFeaturedAdd()
 
   if (pets.length === 0) {
     allPetsContainer.classList.remove("grid");
@@ -199,9 +216,9 @@ const displayAllPets = (pets) => {
     const { image, pet_name, breed, date_of_birth, gender, price, petId } = pet;
     const div = document.createElement("div");
     div.innerHTML = `
-         <div class='border p-5 rounded-xl'>
+         <div class='border p-3 lg:p-5 rounded-xl'>
          <figure class="h-[200px]">
-              <img class="h-full w-full object-cover"
+              <img class="h-full w-full object-cover rounded-xl"
                 src=${image}
                 alt="Shoes"
               />
